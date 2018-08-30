@@ -4,9 +4,9 @@ Here are some notes, implementation ideas and TODOs.
 
 ## Roadmap
 
-Additional Tests
+[Additional Tests](https://github.com/aergoio/litetree/wiki/Tests)
 
-Store metadata
+[Store metadata](https://github.com/aergoio/litetree/wiki/Storing-metadata)
 
 Diff between branches
 
