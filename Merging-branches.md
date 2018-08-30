@@ -1,5 +1,3 @@
-## Merging branches
-
 ### Option 1:
 
 Use the stored SQL commands from the source branch and run them in the destination branch.
