@@ -1,5 +1,3 @@
-## Tests
-
 To do:
 
 - Test attached databases
