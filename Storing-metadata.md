@@ -1,5 +1,3 @@
-## Storing metadata
-
 ### Informing the branch and/or commit:
 
 ```
