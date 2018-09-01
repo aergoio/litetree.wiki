@@ -192,4 +192,59 @@ So we have these 3 options:
 
 1. Use only the first format. The app must serialise and deserialise the data if using more than one sub-value.
 2. Use only the second format, with sub-values.
-3. Support both methods, knowing that the sub-values cannot be retrieved as main value
+3. Support both methods, knowing that the sub-values cannot be retrieved bundled in a single time
+
+---
+
+## Option 4
+
+Store the values in a binary container (Binn) and then store it in the database
+
+*Advantage:* when reading just the branch.commit it would return all the sub-values (in which format?)
+
+To write:
+```
+PRAGMA set_meta {branch.commit:key} {value}
+```
+or:
+```
+PRAGMA set_meta {branch.commit} {value}
+```
+
+To read:
+
+```
+PRAGMA get_meta {branch.commit:key} [{format}]
+```
+or:
+```
+PRAGMA get_meta {branch.commit} [{format}]
+```
+
+**con:** setting each sub-value may not happen in a single txn...
+
+
+## Option 5
+
+Use both storage with and without sub-keys (not affecting each other) and use this pragma:
+
+```
+PRAGMA list_meta {branch.commit}
+```
+
+To retrieve the list of keys for that given branch and/or commit. It can return each key in a single line.
+
+So we can read each value with:
+
+```
+PRAGMA get_meta {branch.commit:key} [{format}]
+```
+eg:
+```
+PRAGMA get_meta master.5:datetime
+```
+
+To write:
+```
+PRAGMA set_meta {branch.commit:key} {value}
+```
