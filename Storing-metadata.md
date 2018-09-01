@@ -75,7 +75,7 @@ In hex format:
 PRAGMA get_meta {key} hex
 ```
 
-### Optional / Experimental: use of pointers
+## Optional / Experimental: use of pointers
 
 The advantage of this is avoiding encoding and decoding the values
 
@@ -131,3 +131,65 @@ Returns:
 ```
 3735928559 42
 ```
+
+## Another proposal
+
+In the above examples, when storing and retrieving values in the same "key" (branch and/or commit) we must serialise and deserialise the data.
+
+#### Example
+
+Storing these 3 values in the commit `master.5`:
+
+```
+id: 123
+name: test
+datetime: 2018-09-01 01:35
+```
+
+Using the above approach we would need to serialise this. We can do it in JSON or Binn or any other format.
+
+```
+{
+"id": 123,
+"name": "test",
+"datetime": "2018-09-01 01:35"
+}
+```
+
+And then store the serialised data:
+
+```
+PRAGMA set_meta master.5 '{"id":123,"name":"test","datetime":"2018-09-01 01:35"}'
+```
+
+When needing to read just one piece of data from the commit we would need to read the entire data, deserialise and retrieve the value.
+
+#### Proposal
+
+A good option would be to specify each sub-value as a sub-key:
+
+To store only the id:
+
+```
+PRAGMA set_meta master.5:id '123'
+```
+
+To read it:
+
+```
+PRAGMA get_meta master.5:id
+```
+
+So the `key` could be: `[{branch}][.][{commit}][:{sub-key}]`
+
+>
+> **Important:** Notice that the sub-values stored in this way cannot be retrieved by the main key
+>
+
+---
+
+So we have these 3 options:
+
+1. Use only the first format. The app must serialise and deserialise the data if using more than one sub-value.
+2. Use only the second format, with sub-values.
+3. Support both methods, knowing that the sub-values cannot be retrieved as main value
