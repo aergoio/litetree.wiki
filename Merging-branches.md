@@ -105,6 +105,21 @@ Notice that the SQL commands from option 1 come from the log / history and the o
 
 ---
 
+### Types
+
+- Merge
+- Rebase
+- Forward Merge
+
+### Options
+
+- With conflict detection (default, slower)
+- Without conflict detection (using `--force`)
+
+Due to its nature, there are no conflicts on a forward merge. So no conflict detection is used.
+
+---
+
 ### Notes
 
 (you can add your notes here bellow or participate in the discussion [here](https://github.com/aergoio/litetree/issues/5))
