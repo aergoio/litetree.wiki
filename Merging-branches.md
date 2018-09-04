@@ -25,8 +25,6 @@ Compare all the rows from source and destination branches.
 
 Detect duplicated and modified rows as conflicts that must be resolved in some way.
 
-Rows that exist on source but not on the destination should be copied to the destination without question (not a conflict).
-
 #### Pros:
 
 - Conflict detection
@@ -35,6 +33,15 @@ Rows that exist on source but not on the destination should be copied to the des
 #### Cons:
 
 - Maybe slower at the *scan* stage
+
+#### Note:
+
+Rows that exist on source but not on the destination can be due to:
+
+- They were inserted in the source
+- They were deleted in the destination
+
+How to detect the difference?
 
 ---
 
@@ -49,7 +56,6 @@ Use the Session / Changeset feature
 #### Cons:
 
 - Does not deal with schema differences
-- SQL based, so merging can be slow on complex SQL commands
 
 ---
 
