@@ -8,7 +8,7 @@ Here are some notes, implementation ideas and TODOs.
 
 [Store metadata](https://github.com/aergoio/litetree/wiki/Storing-metadata)
 
-Store SQL log
+[Store SQL log](https://github.com/aergoio/litetree/wiki/SQL-log)
 
 [Diff between branches](https://github.com/aergoio/litetree/wiki/Diff-between-branches)
 
