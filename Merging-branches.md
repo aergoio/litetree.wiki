@@ -77,6 +77,34 @@ Advancing the master branch in the direction of the test branch up to commit 25:
 PRAGMA branch_merge --forward master test.25
 ```
 
+### Conflict Detection
+
+LiteTree ~~performs~~ will perform conflict detection by default on merge and rebase operations.
+
+If you want to omit it, use the `--force` parameter, like this:
+
+```
+PRAGMA branch=master
+PRAGMA branch_merge --force test
+```
+```
+PRAGMA branch=test
+PRAGMA branch_rebase --force master
+```
+
+If you want to perform just a conflict detection you can use the `--check` parameter on both merge and rebase operations. eg:
+
+```
+PRAGMA branch=master
+PRAGMA branch_merge --check test
+```
+```
+PRAGMA branch=test
+PRAGMA branch_rebase --check master
+```
+On these cases no merge or rebase is performed.
+
+
 ---
 
 ## Implementation
