@@ -13,3 +13,8 @@ Here are some notes, implementation ideas and TODOs.
 [Diff between branches](https://github.com/aergoio/litetree/wiki/Diff-between-branches)
 
 [Merge support](https://github.com/aergoio/litetree/wiki/Merging-branches)
+
+
+## Notes
+
+[Usage on blockchains](https://github.com/aergoio/litetree/wiki/Usage-on-blockchains)
