@@ -2,7 +2,7 @@ On lottery based consensus protocols (like proof-of-work) more than one block ca
 
 When new blocks are received the nodes need to store them and they don't know which will be in the main line.
 
-One way to deal with this is by constantly creating a new branch for each new received block for a given height.
+One way to deal with this is by constantly creating a new branch for each new received block for a given height and selecting the branch with longer height.
 
 ![image](https://user-images.githubusercontent.com/7624275/45402411-dea4ee80-b62b-11e8-9eb6-82c6de0ffe8c.png)
 
