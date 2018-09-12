@@ -12,6 +12,22 @@ There are 3 ways to diff 2 branches:
 
 ---
 
-Implementation of the method 2:
+Showing the diff between 2 branches or commits:
 
-Copy and modify the code from the `sqldiff` tool and include it in the amalgamation.
+```
+PRAGMA branch_diff {from_branch}[.{commit}] {to_branch}[.{commit}]
+```
+
+#### Examples
+
+```
+PRAGMA branch_diff master dev
+```
+
+```
+PRAGMA branch_diff master.12 master
+```
+
+```
+PRAGMA branch_diff dev.5 test.8
+```
