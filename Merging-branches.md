@@ -122,6 +122,15 @@ PRAGMA branch_rebase --check master
 On these cases no merge or rebase is performed.
 
 
+### Conflict Resolution
+
+LiteTree will not implement conflict resolution. The conflicts must be resolved manually, either by:
+
+* Choosing another point for merge or rebase
+* Editing existing commits
+* Adding or removing commits
+
+
 ---
 
 ## Implementation
