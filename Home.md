@@ -14,6 +14,8 @@ Here are some notes, implementation ideas and TODOs.
 
 [Merge support](https://github.com/aergoio/litetree/wiki/Merging-branches)
 
+[Editing Commits](https://github.com/aergoio/litetree/wiki/Editing-Commits)
+
 
 ## Notes
 
