@@ -13,15 +13,32 @@ Due to its nature, there are no conflicts on a forward merge. So no conflict det
 
 ### Commands
 
-- Merge
+#### Merge
+
 ```
-PRAGMA branch_merge {source} [{dest}]
+PRAGMA branch_merge [--check|--force] {source} [{dest}]
 ```
-- Rebase
+
+#### Rebase
+
 ```
-PRAGMA branch_rebase {new_base} [{to_rebase}]
+PRAGMA branch_rebase [--check|--force] [{to_rebase}] {new_base} [{new_branch}]
 ```
-- Forward Merge
+
+Where `to_rebase` can be:
+
+* a branch name
+* a single commit, like `branch.commit`
+* a commit range, like `branch.start-`
+
+If `to_rebase` is omited then it rebases the current branch
+
+When rebasing a single commit or a range of commits to an internal commit we must supply the name for the `new_branch` that will be created.
+
+We can also rebase them to the end of a branch. In this case if no `new_branch` name is supplied, the commit(s) will be rebased onto the destination branch.
+
+#### Forward Merge
+
 ```
 PRAGMA branch_merge --forward {parent} {child} {num_commits}
 ```
