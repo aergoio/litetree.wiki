@@ -80,13 +80,19 @@ PRAGMA branch=test
 PRAGMA branch_rebase master.20
 ```
 
-Moving the commits 25 thru 27 from master branch to the dev branch:
+Moving the commits 25 thru 27 from the master branch to the dev branch:
 
 ```
 PRAGMA branch_rebase master.25-27 dev
 ```
 
-Moving the commits 25 thru 27 from master branch to a new branch named 'test' that has its source on master branch's commit 20:
+Moving the commits 25 thru 27 from the master branch to a new branch named _test_ that will start at the dev branch:
+
+```
+PRAGMA branch_rebase master.25-27 dev test
+```
+
+Moving the commits 25 thru 27 from the master branch to a new branch named _test_ that will start at the master branch's commit 20:
 
 ```
 PRAGMA branch_rebase master.25-27 master.20 test
