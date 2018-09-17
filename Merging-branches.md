@@ -40,7 +40,7 @@ We can also rebase them to the end of a branch. In this case if no `new_branch` 
 #### Forward Merge
 
 ```
-PRAGMA branch_merge --forward {parent} {child} {num_commits}
+PRAGMA branch_merge --forward {parent} {child} [{num_commits}]
 ```
 ```
 PRAGMA branch_merge --forward {parent} {child.commit}
@@ -104,6 +104,12 @@ Advancing the master branch in the direction of the test branch up to commit 25:
 
 ```
 PRAGMA branch_merge --forward master test.25
+```
+
+Advancing the master branch in the direction of the test branch all the way up to (and including) the last commit:
+
+```
+PRAGMA branch_merge --forward master test
 ```
 
 ### Conflict Detection
