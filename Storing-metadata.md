@@ -56,28 +56,24 @@ In hex:
 ```
 x'010203ABCDEF…'
 ```
-or
-```
-hex:010203ABCDEF…
-```
 
 ### Retrieving binary values
 
 In Netstring format:
 
 ```
-PRAGMA get_meta {key} netstring
+PRAGMA get_meta {key} --netstring
 ```
 
 In hex format:
 
 ```
-PRAGMA get_meta {key} hex
+PRAGMA get_meta {key} --hex
 ```
 
 ## Optional / Experimental: use of pointers
 
-The advantage of this is avoiding encoding and decoding the values
+The advantage of this is to avoid encoding and decoding the values
 
 #### Setting the value:
 
@@ -85,21 +81,16 @@ The advantage of this is avoiding encoding and decoding the values
 PRAGMA set_meta {key} {ptr} {size}
 ```
 
-eg:
+Example:
 
 ```
-PRAGMA set_meta master.5 0xdeadbeef 0x2a
+PRAGMA set_meta master.5 0xdeadbeef 125
 ```
-and
-```
-PRAGMA set_meta master.5 3735928559 42
-```
-are equivalent.
 
 #### Getting the value:
 
 ```
-PRAGMA get_meta {key} pointer
+PRAGMA get_meta {key} --pointer
 ```
 
 Returns:
@@ -108,61 +99,55 @@ Returns:
 {ptr} {size}
 ```
 
-eg:
+Example:
 
 ```
-PRAGMA get_meta master.5 pointer
-```
-
-Returns:
-
-```
-deadbeef 2a
-```
-
-As decimal:
-
-```
-PRAGMA get_meta master.5 pointer.dec
+PRAGMA get_meta master.5 --pointer
 ```
 
 Returns:
 
 ```
-3735928559 42
+0x900df00d 125
 ```
+
+---
+
+# For later
+
+The ideas below can be omited
 
 ## Another proposal
 
-In the above examples, when storing and retrieving values in the same "key" (branch and/or commit) we must serialise and deserialise the data.
+In the above examples, when storing and retrieving values in the same "key" (branch and/or commit) we must serialize and deserialize the data.
 
 #### Example
 
 Storing these 3 values in the commit `master.5`:
 
 ```
-id: 123
-name: test
+id: 730f6d1
+author: John
 datetime: 2018-09-01 01:35
 ```
 
-Using the above approach we would need to serialise this. We can do it in JSON or Binn or any other format.
+Using the above approach we would need to serialize this. We can do it in JSON or Binn or any other format.
 
 ```
 {
-"id": 123,
-"name": "test",
+"id": "730f6d1",
+"author": "John",
 "datetime": "2018-09-01 01:35"
 }
 ```
 
-And then store the serialised data:
+And then store the serialized data:
 
 ```
-PRAGMA set_meta master.5 '{"id":123,"name":"test","datetime":"2018-09-01 01:35"}'
+PRAGMA set_meta master.5 '{"id":"730f6d1","author":"John","datetime":"2018-09-01 01:35"}'
 ```
 
-When needing to read just one piece of data from the commit we would need to read the entire data, deserialise and retrieve the value.
+When reading just one piece of data from the commit we would need to read the entire data, deserialize it and retrieve the value.
 
 #### Proposal
 
@@ -171,13 +156,13 @@ A good option would be to specify each sub-value as a sub-key:
 To store only the id:
 
 ```
-PRAGMA set_meta master.5:id '123'
+PRAGMA set_meta master.5:datetime '2018-09-01 01:35'
 ```
 
 To read it:
 
 ```
-PRAGMA get_meta master.5:id
+PRAGMA get_meta master.5:datetime
 ```
 
 So the `key` could be: `[{branch}][.][{commit}][:{sub-key}]`
@@ -190,7 +175,7 @@ So the `key` could be: `[{branch}][.][{commit}][:{sub-key}]`
 
 So we have these 3 options:
 
-1. Use only the first format. The app must serialise and deserialise the data if using more than one sub-value.
+1. Use only the first format. The app must serialize and deserialize the data if using more than one sub-value.
 2. Use only the second format, with sub-values.
 3. Support both methods, knowing that the sub-values cannot be retrieved bundled in a single time
 
