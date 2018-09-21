@@ -1,14 +1,16 @@
 ### Informing the branch and/or commit:
 
 ```
-PRAGMA set_meta {key} {value}
+PRAGMA set_meta [{key}] {value}
 ```
 
 ```
-PRAGMA get_meta {key} [{format}]
+PRAGMA get_meta [{key}] [{format}]
 ```
 
 Where `key` is `[{branch}][.][{commit}]`
+
+#### Example:
 
 Setting the value:
 
@@ -16,6 +18,7 @@ Setting the value:
 PRAGMA set_meta master {value}
 PRAGMA set_meta master.5 {value}
 PRAGMA set_meta 5 {value}
+PRAGMA set_meta {value}
 ```
 
 Getting the value:
@@ -24,20 +27,12 @@ Getting the value:
 PRAGMA get_meta master
 PRAGMA get_meta master.5
 PRAGMA get_meta 5
+PRAGMA get_meta
 ```
 
-This implies that branch names cannot be numbers.
+The branch name and commit id must be valid, when supplied.
 
-Or use quotes for branch names that are numbers:
-
-```
-PRAGMA get_meta '5'
-PRAGMA get_meta '5'.3
-```
-
-The branch name must be verified / valid
-
-The commit id/number as well
+When not supplied, it uses the current branch and commit.
 
 
 ### The value can be formatted as:
