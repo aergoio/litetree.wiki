@@ -104,5 +104,7 @@ PRAGMA branch_log test --delimiter
 We can also choose another string as a delimiter. It can contain special characters like `\t`, `\n`, `\255` (3 digits in decimal!) or `\xff` (2 digits in hexadecimal)
 
 ```
-PRAGMA branch_log test --delimiter=;\n
+PRAGMA branch_log test --delimiter[;\n]
 ```
+
+Unhappily the SQLite parser removes the equal sign and parenthesis so we cannot use `--delimiter=;\n`
