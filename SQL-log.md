@@ -27,14 +27,14 @@ PRAGMA branch_log test.12-25
 &#8627; returns the logs from the test branch from commit 12 up to commit 25
 
 ```
-PRAGMA branch_log test.12->
+PRAGMA branch_log test.12-*
 ```
 &#8627; returns the logs from the test branch from commit 12 up to the last commit
 
 ```
-PRAGMA branch_log test.12-.
+PRAGMA branch_log test.*-25
 ```
-&#8627; returns the logs from the test branch from commit 12 up to the current commit
+&#8627; returns the logs from the test branch from the first commit up to commit 25
 
 ```
 PRAGMA branch_log -n 5
@@ -73,7 +73,7 @@ It can also return one commit on each result row, joining the SQL commands on a 
 Example:
 
 ```
-PRAGMA branch_log test --nestring
+PRAGMA branch_log test --netstring
 ```
 
     +--------+--------+--------------+
@@ -90,7 +90,7 @@ PRAGMA branch_log test --nestring
 Example:
 
 ```
-PRAGMA branch_log test --delimiter
+PRAGMA branch_log test --delimited
 ```
 
     +--------+--------+--------------+
@@ -101,10 +101,8 @@ PRAGMA branch_log test --delimiter
     | test   |      5 | AAAAA;       |
     +--------+--------+--------------+
 
-We can also choose another string as a delimiter. It can contain special characters like `\t`, `\n`, `\255` (3 digits in decimal!) or `\xff` (2 digits in hexadecimal)
+We can also choose another string as a delimiter. It can contain special characters like `\t`, `\n` or `\xff` (2 digits in hexadecimal)
 
 ```
-PRAGMA branch_log test --delimiter[;\n]
+PRAGMA branch_log test --delimited[;\n]
 ```
-
-Unhappily the SQLite parser removes the equal sign and parenthesis so we cannot use `--delimiter=;\n`
