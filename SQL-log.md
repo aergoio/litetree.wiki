@@ -9,7 +9,7 @@ PRAGMA branch_log [--strict] [{range}]
 ```
 PRAGMA branch_log
 ```
-&#8627; returns all the logs from the current branch (and up to current commit)
+&#8627; returns all the logs from the current branch up to current commit
 
 ```
 PRAGMA branch_log test
