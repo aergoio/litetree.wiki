@@ -24,7 +24,7 @@ The remaining result will be:
     (1)-(4)-(5)
 
 
-### Sub-branches
+## Sub-branches
 
 When we have sub-branches as in the example bellow:
 
@@ -47,3 +47,22 @@ And if we merge just commits 3 and 4 the result will be:
                (5)
               /
     (1)-(2)-(4)-(5)
+
+
+## Usage
+
+We can run the command on overlapping ranges.
+
+#### Example:
+
+After running this one: 
+
+    PRAGMA merge_commits master.1-3
+
+We can later run any of these:
+
+    PRAGMA merge_commits master.1-5
+
+    PRAGMA merge_commits master.2-5
+
+    PRAGMA merge_commits master.3-5
