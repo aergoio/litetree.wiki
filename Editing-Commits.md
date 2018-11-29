@@ -1,6 +1,8 @@
-We will be able to edit the SQL commands used to generate a commit.
+We can edit the SQL commands used to generate a commit.
 
 This is useful for conflict resolution before merging or rebasing branches.
+
+The whole process is atomic, even when modifying many commits at once.
 
 ## Editing a single commit
 
