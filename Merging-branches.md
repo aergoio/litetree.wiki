@@ -180,6 +180,42 @@ This implies storing merge info/history.
 
 ---
 
+### Option 1b:
+
+Store a modified SQL command on each execution, in which do not depends on previous values.
+
+eg:
+
+    UPDATE t1 SET count = count + 1 WHERE id=3
+
+becomes:
+
+    UPDATE t1 SET count = 10 WHERE id=3
+
+if `count` was previously `9`.
+
+    UPDATE t1 SET count = count + 1
+
+becomes:
+
+    UPDATE t1 SET count = 15 WHERE id=1
+    UPDATE t1 SET count = 12 WHERE id=2
+    UPDATE t1 SET count = 10 WHERE id=3
+    ...
+
+And
+
+    UPDATE t1 SET col1 = col2 WHERE col3 > 10
+
+becomes:
+
+    UPDATE t1 SET col1 = "John" WHERE id=11
+    UPDATE t1 SET col1 = "Mary" WHERE id=17
+    UPDATE t1 SET col1 = NULL   WHERE id=19
+    ...
+
+---
+
 ### Option 2:
 
 Compare all the rows from source and destination branches.
