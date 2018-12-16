@@ -214,6 +214,10 @@ becomes:
     UPDATE t1 SET col1 = NULL   WHERE id=19
     ...
 
+Note: using the session / changeset feature is better suited to execute these commands because we don't need to parse each of them.
+
+Note 2: maybe in some cases the user wants that a command like `UPDATE products SET active = 1` affect all the rows, even the ones included from the merging process. So it could have an option to use the plain/original command (affecting all rows) or affect just the ones from that commit.
+
 ---
 
 ### Option 2:
